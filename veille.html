@@ -26,6 +26,38 @@
         </section>
 
         <section class="cv-card">
+            <h2>Dans le futur : que pourrait permettre Ansible ?</h2>
+            <p>Ma veille cherche à comprendre comment les entreprises pourraient passer d’installations manuelles à des opérations automatisées, déclenchées par un besoin ou une alerte, tout en gardant un contrôle humain. Les scénarios ci-dessous sont des perspectives, pas des réalisations déjà effectuées chez AESysteme.</p>
+            <ul>
+                <li><strong>Préparer un serveur sur demande :</strong> une équipe pourrait demander un environnement depuis un portail. Une chaîne de provisionnement créerait la machine, puis Ansible appliquerait les logiciels et configurations prévus. La création de la machine nécessite une infrastructure ou une API adaptée : Ansible ne remplace pas l’installation physique.</li>
+                <li><strong>Réagir à certaines alertes :</strong> une solution de supervision pourrait déclencher un diagnostic et proposer une correction connue. Les actions risquées resteraient soumises à une approbation, avec vérification du résultat.</li>
+                <li><strong>Préparer les mises à niveau avec l’IA :</strong> un assistant pourrait rassembler les incompatibilités et les contrôles à effectuer avant une évolution. Il aiderait à décider, sans garantir qu’une mise à jour est sans risque.</li>
+                <li><strong>Coordonner Linux et Windows :</strong> une même démarche de déploiement pourrait gérer les deux familles de systèmes, avec des modules, droits et connexions adaptés à chacune. Les différences techniques ne disparaîtraient pas.</li>
+            </ul>
+            <h3>Impact sur l’entreprise et le métier SISR</h3>
+            <p>Mon analyse est que l’administrateur passerait moins de temps à répéter les mêmes manipulations et davantage à concevoir les procédures, tester les playbooks et surveiller les résultats. Les gains dépendraient du nombre de tâches répétitives, de la formation et des coûts de maintenance. Une mauvaise automatisation pourrait aussi reproduire une erreur sur tout le parc : tests, permissions limitées et retour arrière resteraient indispensables.</p>
+        </section>
+
+        <section class="cv-card">
+            <h2>Recherches du 16/12/2026</h2>
+            <p><strong>Date de recherche et de consultation : 16 décembre 2026.</strong> Les documents ci-dessous ont été consultés aujourd’hui, mais publiés auparavant. Aucune nouvelle fonction n’est présentée comme ayant été annoncée aujourd’hui sans source correspondante.</p>
+            <h3>1. Des assistants pour préparer les opérations</h3>
+            <p>Red Hat décrit un premier ensemble d’AI skills pour Ansible Automation Platform 2.7-13, via MCP. Les usages présentés sont des analyses en lecture seule : santé de la plateforme, topologie et préparation des mises à niveau. L’extension à d’autres opérations reste un projet annoncé. Ce n’est pas une fonction automatiquement présente dans ansible-core.</p>
+            <p><strong>Perspective :</strong> un administrateur pourrait obtenir un diagnostic structuré avant de décider d’une intervention. Cela ne remplace pas les tests ni sa responsabilité.</p>
+            <p><a href="https://www.redhat.com/en/blog/introducing-ai-skills-red-hat-ansible-automation-platform">Red Hat — Introducing AI skills for Red Hat Ansible Automation Platform</a>. Publication : 10/12/2026 ; consultation : 16/12/2026.</p>
+            <h3>2. Des déploiements plus rapides : un exemple Windows</h3>
+            <p>Dans son communiqué sur Nationwide, Red Hat rapporte un passage de quatre semaines à quatre heures pour la préparation d’environnements et plus de 4 800 heures économisées par l’équipe de déploiement Windows en six mois. Ce sont des résultats déclarés par l’éditeur et son client, pas une mesure indépendante ni une promesse applicable à AESysteme.</p>
+            <p><strong>Perspective :</strong> des playbooks partagés et des demandes standardisées pourraient réduire les attentes entre équipes. Ce retour d’expérience illustre des usages existants ; il ne signifie pas que toutes les opérations sont autonomes.</p>
+            <p><a href="https://www.redhat.com/en/about/press-releases/nationwide-saves-5800-days-engineering-time-red-hat-ansible-automation-platform">Red Hat — retour d’expérience Nationwide</a>. Publication : 03/12/2026 ; consultation : 16/12/2026.</p>
+            <h3>3. Protéger l’outil qui automatise les autres services</h3>
+            <p>Red Hat rappelle que sa plateforme d’automatisation dépend notamment de PostgreSQL et présente une architecture de reprise avec EDB. Une panne de la plateforme peut empêcher de lancer des opérations ; une base rétablie ne suffit pas à garantir la reprise de tous les workflows.</p>
+            <p><strong>Perspective :</strong> plus l’entreprise dépendra d’Ansible, plus elle devra prévoir la continuité de cette plateforme elle-même : sauvegardes, restauration testée et procédures de secours.</p>
+            <p><a href="https://www.redhat.com/en/blog/why-your-ansible-automation-platform-instance-needs-its-own-disaster-recovery-plan">Red Hat — plan de reprise de la plateforme d’automatisation</a>. Publication : 24/11/2026 ; consultation : 16/12/2026.</p>
+            <h3>Mon bilan de la recherche</h3>
+            <p>L’évolution que je retiens est celle d’une automatisation plus intégrée, assistée et contrôlée, plutôt qu’une entreprise sans administrateurs. Pour mon environnement Ubuntu/Odoo, je commencerais par automatiser la préparation d’un serveur de test et vérifier sa configuration. Je n’appliquerais pas une correction proposée par l’IA directement en préproduction.</p>
+        </section>
+
+        <section class="cv-card">
             <h2>Stratégie de veille</h2>
             <p>Objectif SISR : suivre les possibilités et les limites de l’automatisation d’un parc Linux et Windows, en privilégiant des informations vérifiables.</p>
             <ul><li><strong>Sources prioritaires :</strong> documentation officielle Ansible pour les prérequis, la sécurité et les évolutions de support ; forum officiel pour les annonces à recouper avec la documentation.</li>
