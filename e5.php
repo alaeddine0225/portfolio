@@ -17,6 +17,18 @@
 
     <main class="cv">
         <section class="cv-card">
+            <h2>Fiches techniques des six missions E5</h2>
+            <ul>
+                <li><a href="assets/documents/e5-fiche-technique-mission-1.pdf">Fiche technique de la mission 1 (PDF)</a></li>
+                <li><a href="assets/documents/e5-fiche-technique-mission-2.pdf">Fiche technique de la mission 2 (PDF)</a></li>
+                <li><a href="assets/documents/e5-fiche-technique-mission-3.pdf">Fiche technique de la mission 3 (PDF)</a></li>
+                <li><a href="assets/documents/e5-fiche-technique-mission-4.pdf">Fiche technique de la mission 4 (PDF)</a></li>
+                <li><a href="assets/documents/e5-fiche-technique-mission-5.pdf">Fiche technique de la mission 5 (PDF)</a></li>
+                <li><a href="assets/documents/e5-fiche-technique-mission-6.pdf">Fiche technique de la mission 6 (PDF)</a></li>
+            </ul>
+        </section>
+
+        <section class="cv-card">
             <h2>Parcours et réalisations — E5</h2>
             <p>Le dossier E5 réunit le portfolio, le tableau officiel de synthèse des compétences et les attestations de stage ou certificats de travail. Il présente les réalisations en formation et en entreprise.</p>
             <p><a href="missions.php">Consulter les six missions professionnelles détaillées</a> · <a href="veille.php">Consulter ma veille</a></p>

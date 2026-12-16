@@ -17,6 +17,12 @@
 
     <main class="cv mission-page">
         <section class="cv-card">
+            <h2>Fiche technique E5</h2>
+            <p>Organisation, environnement technique, outils et langages, déroulement, résultats et bilan de cette mission.</p>
+            <a class="btn" href="../assets/documents/e5-fiche-technique-mission-6.pdf">Télécharger la fiche technique E5 — mission 6 (PDF)</a>
+        </section>
+
+        <section class="cv-card">
             <h2>Organisation du projet et mon rôle</h2>
             <p>Mon collègue Ando m’a confié la tâche et indiqué le besoin. J’ai ensuite réalisé le travail principalement seul, en autonomie : recherche des informations nécessaires, choix de la démarche et mise en œuvre technique.</p>
             <p>Son rôle était principalement de me donner la mission ; cela n’excluait pas des échanges ponctuels pour préciser une attente ou débloquer une difficulté, comme ceux consignés dans mon journal de travail.</p>
