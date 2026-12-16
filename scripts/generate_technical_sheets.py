@@ -9,6 +9,7 @@ from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak,
     Table, TableStyle, Image, Preformatted
 )
+from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 from reportlab.graphics.shapes import Drawing, Rect, String, Line
@@ -28,7 +29,23 @@ styles['BodyText'].fontSize = 10.5
 styles['BodyText'].leading = 15
 styles['BodyText'].spaceAfter = 11
 styles['Heading2'].textColor = ACCENT
-styles['Heading2'].spaceBefore = 12
+styles['Heading2'].spaceBefore = 8
+styles['Heading2'].fontSize = 12
+styles['Heading2'].leading = 15
+styles['Heading2'].spaceAfter = 6
+styles.add(ParagraphStyle('CellE5', parent=styles['BodyText'],fontSize=9.5,leading=13,spaceAfter=0))
+styles.add(ParagraphStyle('ChapterE5', parent=styles['TitleE5'], keepWithNext=True))
+styles.add(ParagraphStyle('CoverE5', parent=styles['TitleE5'], fontSize=26, leading=33, alignment=0, spaceAfter=25))
+
+class DossierTemplate(SimpleDocTemplate):
+    def afterFlowable(self, flowable):
+        if isinstance(flowable, Paragraph) and flowable.style.name == 'ChapterE5':
+            label = flowable.getPlainText()
+            key = 'chapter-' + str(self.page)
+            self.canv.bookmarkPage(key)
+            self.canv.addOutlineEntry(label, key, level=0)
+            self.notify('TOCEntry', (0, label, self.page, key))
+
 
 def plain(text):
     return unescape(re.sub('<[^>]+>', '', text)).strip()
@@ -42,7 +59,7 @@ def footer(c, doc):
     c.drawString(42, 28, 'Alaeddine Moussadak | BTS SIO SISR | Dossier technique E5')
     c.drawRightString(553, 28, str(doc.page))
 def table(headers, rows, widths):
-    cells = [[para(str(c)) for c in row] for row in [headers, *rows]]
+    cells = [[para(str(c), 'CellE5') for c in row] for row in [headers, *rows]]
     t = Table(cells, colWidths=widths, repeatRows=1, hAlign='LEFT')
     t.setStyle(TableStyle([
         ('BACKGROUND',(0,0),(-1,0),colors.HexColor('#ece1cb')),
@@ -54,18 +71,18 @@ def table(headers, rows, widths):
     ]))
     return t
 def diagram(labels):
-    d = Drawing(510,145)
+    d = Drawing(510,100)
     for i,label in enumerate(labels):
         x = i * 103
-        d.add(Rect(x,50,94,65,rx=7,ry=7,fillColor=colors.HexColor('#f5eddf'),strokeColor=ACCENT))
+        d.add(Rect(x,15,94,65,rx=7,ry=7,fillColor=colors.HexColor('#f5eddf'),strokeColor=ACCENT))
         words = label.split()
         lines=['']
         for w in words:
             if len(lines[-1]+' '+w)>17:lines.append(w)
             else:lines[-1]=(lines[-1]+' '+w).strip()
-        for j,line in enumerate(lines):d.add(String(x+47,92-j*12,line,fontName='Helvetica',fontSize=8,textAnchor='middle'))
+        for j,line in enumerate(lines):d.add(String(x+47,57-j*12,line,fontName='Helvetica',fontSize=8,textAnchor='middle'))
         if i<4:
-            d.add(Line(x+94,82,x+103,82,strokeColor=ACCENT))
+            d.add(Line(x+94,47,x+103,47,strokeColor=ACCENT))
     return d
 
 def generate():
@@ -78,14 +95,35 @@ def generate():
         sections = {}
         for h,b in re.findall(r'<section class="cv-card">\s*<h2>(.*?)</h2>(.*?)</section>',src,re.S):
             sections[plain(h)] = [plain(p) for p in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>',b,re.S)]
-        story=[]
+        story=[
+            Spacer(1,60), para('BTS SIO - OPTION SISR / ÉPREUVE E5', 'Label'),
+            Paragraph(escape(title), styles['CoverE5']),
+            para('Dossier technique de réalisation professionnelle'),
+            Spacer(1,20),
+            table(['Identification','Informations'],[
+                ('Auteur','Alaeddine Moussadak'),
+                ('Entreprise','AESysteme'),
+                ('Période',period),
+                ('Réalisation','Principalement seul, en autonomie'),
+                ('Interlocuteur','Ando : attribution de la tâche et précisions ponctuelles'),
+            ],[135,376]),
+            Spacer(1,20),
+            Paragraph('Organisation et lecture du dossier',styles['Heading2']),
+            para('La mission m’a été confiée par Ando. J’ai organisé mes recherches et la mise en œuvre en autonomie, avec des échanges ponctuels lorsque le besoin ou une difficulté le nécessitait. Le chapitre de cadrage détaille mon rôle et les étapes décrivent le travail technique.'),
+            para('Ce dossier sépare les réalisations documentées, les explications techniques et les contrôles proposés. Les captures sont commentées et les résultats non attestés restent signalés.'),
+            PageBreak(),Paragraph('Sommaire',styles['TitleE5']),
+            para('Les numéros renvoient aux pages du PDF. Cliquer sur un chapitre pour le consulter.'),
+        ]
+        toc=TableOfContents()
+        toc.levelStyles=[ParagraphStyle('TOCE5',fontName='Helvetica',fontSize=11,leading=16,spaceBefore=10,leftIndent=0,rightIndent=25)]
+        story.extend([toc,PageBreak()])
         chapter=0
         def page(heading):
             nonlocal chapter
             if chapter:story.append(PageBreak())
             chapter+=1
             story.append(para(f'E5 / MISSION {number} / CHAPITRE {chapter:02}', 'Label'))
-            story.append(Paragraph(escape(heading),styles['TitleE5']))
+            story.append(Paragraph(escape(f'{chapter}. {heading}'),styles['ChapterE5']))
         def texts(values):
             story.extend(para(v) for v in values)
         def selected(*names):
@@ -102,7 +140,17 @@ def generate():
         selected('Organisation du projet et mon rôle','Durée')
         selected('Contexte et besoin','Contexte et acteurs','Contexte','Enonce')
         page('Environnement et architecture technique')
-        texts(info['architecture'])
+        architecture_labels={
+            3:['Comprendre le stockage des données','Distinguer les identifiants et les relations','Construire les correspondances','Exploiter les dépendances'],
+            4:['Chaîne de transfert','Traitement des images','Séparation des environnements','Vérification des connexions'],
+            5:['Du navigateur aux données','Rôle de Docker et des volumes','Évolution de la version cible','Caractéristiques observées'],
+            8:['Accès distant et autorisations','Écoute SSH et systemd','Filtrage réseau','Comptes et responsabilités'],
+            9:['Base et outil d’administration','Tables de migration et permissions','Base et filestore','Indépendance de n8n'],
+            12:['Rôle du brassage','Périmètre de l’intervention','Informations techniques non relevées','Durée et lieu'],
+        }
+        for label,text in zip(architecture_labels[old],info['architecture']):
+            story.append(KeepTogether([Paragraph(escape(label),styles['Heading2']),para(text)]))
+        story.append(Paragraph('Composants et responsabilités',styles['Heading2']))
         story.append(table(['Élément','Rôle dans la mission'],info['rows'],[155,356]))
         story += [Spacer(1,14), diagram(info['flow']), para("Schéma logique explicatif réalisé pour ce dossier : il représente les rôles et dépendances, pas les adresses ni la topologie complète du site.",'Label')]
         page('Déroulement et étapes de réalisation')
@@ -112,6 +160,7 @@ def generate():
             selected('Déroulement technique détaillé')
         if old==12:selected('Déroulement de l’intervention')
         page('Difficultés, décisions et adaptation')
+        story.append(Paragraph('Analyse des difficultés et des limites',styles['Heading2']))
         texts(info['extra'])
         selected('Difficultés et choix techniques','De la méthode manuelle à l’automatisation','Prolongements documentés vers Odoo 19','Solution retenue et justification','Analyse critique et limites','Recul sur la procédure')
         for filename,heading,caption in info['evidence']:
@@ -139,7 +188,9 @@ def generate():
                        "Limite : aucun mot de passe n’est reconstitué et aucun état actuel du serveur n’est déduit de cette image. Les résultats confirmés sont recensés dans le chapitre de validation."])
         page('Procédure expliquée et repères techniques')
         texts(["Les éléments ci-dessous servent à comprendre ou préparer une intervention autorisée. Ils ne constituent pas une nouvelle manipulation réalisée par le candidat. Aucune commande serveur n’est exécutée pendant la génération de ce PDF."])
+        story.append(Paragraph('Exemple technique commenté',styles['Heading2']))
         story.append(Preformatted(info['code'],styles['CodeE5']))
+        story.append(Paragraph('Explication et précautions',styles['Heading2']))
         texts(info['code_notes'])
         texts(["Avant une réutilisation : identifier l’environnement concerné, vérifier les droits et la documentation locale, puis tester sur un périmètre isolé. Ne jamais copier des paramètres sensibles depuis un dossier public.",
                "Pour constituer une preuve d’exécution, conserver ensuite la date, le périmètre, la sortie pertinente et l’interprétation du résultat. Masquer les identifiants avant toute diffusion."])
@@ -165,8 +216,8 @@ def generate():
         url=f'https://alaeddine0225.github.io/portfolio/missions/mission-{old}.html'
         story.append(Paragraph(f'<link href="{url}" color="#805718">Mission et autres preuves dans le portfolio</link>',styles['BodyText']))
         dest=OUT/f'e5-fiche-technique-mission-{number}.pdf'
-        SimpleDocTemplate(str(dest),pagesize=(595,842),leftMargin=42,rightMargin=42,topMargin=42,bottomMargin=54,
-                          title=title+' — dossier technique E5',author='Alaeddine Moussadak').build(story,onFirstPage=footer,onLaterPages=footer)
+        DossierTemplate(str(dest),pagesize=(595,842),leftMargin=42,rightMargin=42,topMargin=42,bottomMargin=54,
+                          title=title+' — dossier technique E5',author='Alaeddine Moussadak').multiBuild(story,onFirstPage=footer,onLaterPages=footer)
         count=len(PdfReader(dest).pages)
         assert count>=10,(dest,count)
         print(f'Mission {number}: {count} pages / {chapter} chapitres')
