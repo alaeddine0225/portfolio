@@ -41,6 +41,12 @@
         </section>
 
         <section class="cv-card">
+            <h2>De la méthode manuelle à l’automatisation</h2>
+            <p>Au début, j’effectuais les opérations de reprise des données à la main. Cette méthode demandait de répéter les manipulations et n’était pas assez efficace. Je suis donc passé à n8n pour automatiser le transfert avec des workflows, en m’appuyant sur les correspondances de champs et les relations identifiées pendant l’analyse.</p>
+            <p>L’analyse a constitué la première étape du projet ; l’automatisation a été mise en œuvre ensuite et est détaillée dans la <a href="mission-4.php">mission 2 : scripts Python et workflows n8n</a>.</p>
+        </section>
+
+        <section class="cv-card">
             <h2>Difficultés et choix techniques</h2>
             <p>La principale difficulté était de ne pas confondre le libellé visible dans Odoo avec le champ technique stocké dans PostgreSQL. Une relation vers une autre table doit aussi être comprise avant de migrer sa valeur : recopier un identifiant ne garantit pas qu’il désigne le même objet dans la base cible.</p>
             <p>J’ai donc complété le tableau par les clés et les relations plutôt que de me limiter à une liste de champs. Cette analyse préparait l’ordre de migration et le futur mapping des identifiants.</p>
