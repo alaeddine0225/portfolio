@@ -29,10 +29,6 @@
             <img src="assets/images/thumb-cv.svg" alt="Mon CV">
             <span>Mon CV</span>
         </a>
-        <a class="card" href="portfolio.php">
-            <img src="assets/images/thumb-portfolio.svg" alt="Portfolio">
-            <span>Portfolio</span>
-        </a>
         <a class="card" href="e5.php">
             <img src="assets/images/thumb-e5.svg" alt="E5">
             <span>E5</span>
