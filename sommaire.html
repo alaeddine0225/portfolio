@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio</title>
-    <link rel="stylesheet" href="smr.css">
+    <link rel="stylesheet" href="smr.css?v=accueil-3x2">
 </head>
 <body>
     <header class="hero">
