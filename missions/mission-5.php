@@ -19,7 +19,7 @@
         <section class="cv-card">
             <h2>Fiche technique E5</h2>
             <p>Dossier détaillé d’au moins 10 pages : organisation, environnement, architecture, procédures expliquées, preuves, contrôles et bilan.</p>
-            <a class="btn" href="../assets/documents/e5-fiche-technique-mission-3.pdf?v=garde-sommaire">Télécharger la fiche technique E5 — mission 3 (PDF)</a>
+            <a class="btn" href="../assets/documents/e5-fiche-technique-mission-3.pdf?v=572dfa54f0bd">Télécharger la fiche technique E5 — mission 3 (PDF)</a>
         </section>
 
         <section class="cv-card">
