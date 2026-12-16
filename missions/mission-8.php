@@ -18,8 +18,8 @@
     <main class="cv mission-page">
         <section class="cv-card">
             <h2>Fiche technique E5</h2>
-            <p>Organisation, environnement technique, outils et langages, déroulement, résultats et bilan de cette mission.</p>
-            <a class="btn" href="../assets/documents/e5-fiche-technique-mission-4.pdf">Télécharger la fiche technique E5 — mission 4 (PDF)</a>
+            <p>Dossier détaillé d’au moins 10 pages : organisation, environnement, architecture, procédures expliquées, preuves, contrôles et bilan.</p>
+            <a class="btn" href="../assets/documents/e5-fiche-technique-mission-4.pdf?v=dossier-detaille">Télécharger la fiche technique E5 — mission 4 (PDF)</a>
         </section>
 
         <section class="cv-card">
