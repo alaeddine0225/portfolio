@@ -21,10 +21,6 @@
             <img src="assets/images/aes.jpg" alt="Mon entreprise">
             <span>Mon entreprise</span>
         </a>
-        <a class="card" href="veille.php">
-            <img src="assets/images/ansible.jpg" alt="Veille Ansible">
-            <span>Veille</span>
-        </a>
         <a class="card" href="cv.php">
             <img src="assets/images/thumb-cv.svg" alt="Mon CV">
             <span>Mon CV</span>
@@ -36,6 +32,10 @@
         <a class="card" href="e6.php">
             <img src="assets/images/thumb-e6.svg" alt="E6">
             <span>E6</span>
+        </a>
+        <a class="card" href="veille.php">
+            <img src="assets/images/ansible.jpg" alt="Veille Ansible">
+            <span>Veille technologique</span>
         </a>
     </main>
 </body>
